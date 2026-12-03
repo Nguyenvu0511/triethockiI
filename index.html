@@ -259,23 +259,23 @@
 
     // 6 Transistor PNP BC557 (cắm ngang 3 cột liên tiếp trên hàng F: C - B - E)
     const TRANSISTORS = [
-      { id: 'Q1', name: 'Q1 (Chục A)', colC: 36, colB: 37, colE: 38, port: 'P20', labelPort: 'P2.0', target5641: { col: 15, row: 'C', name: 'D1 (Chân 12)' } },
-      { id: 'Q2', name: 'Q2 (ĐV A)',   colC: 39, colB: 40, colE: 41, port: 'P21', labelPort: 'P2.1', target5641: { col: 18, row: 'C', name: 'D2 (Chân 9)' } },
-      { id: 'Q3', name: 'Q3 (Chục B)', colC: 42, colB: 43, colE: 44, port: 'P22', labelPort: 'P2.2', target5641: { col: 19, row: 'C', name: 'D3 (Chân 8)' } },
-      { id: 'Q4', name: 'Q4 (ĐV B)',   colC: 45, colB: 46, colE: 47, port: 'P23', labelPort: 'P2.3', target5641: { col: 20, row: 'H', name: 'D4 (Chân 6)' } },
+      { id: 'Q1', name: 'Q1 (Chục A)', colC: 36, colB: 37, colE: 38, port: 'P20', labelPort: 'P2.0', target5641: { col: 25, row: 'C', name: 'D1 (Chân 12)' } },
+      { id: 'Q2', name: 'Q2 (ĐV A)',   colC: 39, colB: 40, colE: 41, port: 'P21', labelPort: 'P2.1', target5641: { col: 23, row: 'C', name: 'D2 (Chân 9)' } },
+      { id: 'Q3', name: 'Q3 (Chục B)', colC: 42, colB: 43, colE: 44, port: 'P22', labelPort: 'P2.2', target5641: { col: 24, row: 'C', name: 'D3 (Chân 8)' } },
+      { id: 'Q4', name: 'Q4 (ĐV B)',   colC: 45, colB: 46, colE: 47, port: 'P23', labelPort: 'P2.3', target5641: { col: 25, row: 'H', name: 'D4 (Chân 6)' } },
       { id: 'Q5', name: 'Q5 (Chục C)', colC: 48, colB: 49, colE: 50, port: 'P24', labelPort: 'P2.4', target5641: null },
       { id: 'Q6', name: 'Q6 (ĐV C)',   colC: 51, colB: 52, colE: 53, port: 'P25', labelPort: 'P2.5', target5641: null }
     ];
 
-    // 7 đoạn a..g của 5641BS (cắm tại Cột 15..20, Hàng D và Hàng G)
+    // 7 đoạn a..g của 5641BS (cắm tại Cột 20..25, Hàng D và Hàng G)
     const SEG_WIRES = [
-      { seg: 'a', port: 'P00', col: 16, rowResStart: 'C', rowResEnd: 'A', color: 0xef4444, pinInfo: 'Chân 11 (D16)' },
-      { seg: 'b', port: 'P01', col: 20, rowResStart: 'C', rowResEnd: 'A', color: 0xf97316, pinInfo: 'Chân 7 (D20)' },
-      { seg: 'c', port: 'P02', col: 18, rowResStart: 'H', rowResEnd: 'J', color: 0xeab308, pinInfo: 'Chân 4 (G18)' },
-      { seg: 'd', port: 'P03', col: 16, rowResStart: 'H', rowResEnd: 'J', color: 0x22c55e, pinInfo: 'Chân 2 (G16)' },
-      { seg: 'e', port: 'P04', col: 15, rowResStart: 'H', rowResEnd: 'J', color: 0x06b6d4, pinInfo: 'Chân 1 (G15)' },
-      { seg: 'f', port: 'P05', col: 17, rowResStart: 'C', rowResEnd: 'A', color: 0x3b82f6, pinInfo: 'Chân 10 (D17)' },
-      { seg: 'g', port: 'P06', col: 19, rowResStart: 'H', rowResEnd: 'J', color: 0xa855f7, pinInfo: 'Chân 5 (G19)' }
+      { seg: 'a', port: 'P00', col: 21, rowResStart: 'B', rowResEnd: 'A', color: 0xef4444, pinInfo: 'Chân 11 (D21)' },
+      { seg: 'b', port: 'P01', col: 25, rowResStart: 'B', rowResEnd: 'A', color: 0xf97316, pinInfo: 'Chân 7 (D25)' },
+      { seg: 'c', port: 'P02', col: 23, rowResStart: 'I', rowResEnd: 'J', color: 0xeab308, pinInfo: 'Chân 4 (G23)' },
+      { seg: 'd', port: 'P03', col: 21, rowResStart: 'I', rowResEnd: 'J', color: 0x22c55e, pinInfo: 'Chân 2 (G21)' },
+      { seg: 'e', port: 'P04', col: 25, rowResStart: 'I', rowResEnd: 'J', color: 0x06b6d4, pinInfo: 'Chân 1 (G25)' },
+      { seg: 'f', port: 'P05', col: 22, rowResStart: 'B', rowResEnd: 'A', color: 0x3b82f6, pinInfo: 'Chân 10 (D22)' },
+      { seg: 'g', port: 'P06', col: 24, rowResStart: 'I', rowResEnd: 'J', color: 0xa855f7, pinInfo: 'Chân 5 (G24)' }
     ];
 
     // =========================================================================
@@ -920,7 +920,7 @@
       return group;
     }
 
-    // LED 7 ĐOẠN 4 SỐ 5641BS (VỎ TRẮNG MẶT ĐEN, CẮM BẮC NGANG RÃNH GIỮA CỘT 15..20)
+    // LED 7 ĐOẠN 4 SỐ 5641BS (VỎ TRẮNG MẶT ĐEN, CẮM BẮC NGANG RÃNH GIỮA CỘT 20..25)
     const DIGIT_MAP = {
       0: [1,1,1,1,1,1,0], 1: [0,1,1,0,0,0,0], 2: [1,1,0,1,1,0,1],
       3: [1,1,1,1,0,0,1], 4: [0,1,1,0,0,1,1], 5: [1,0,1,1,0,1,1],
@@ -960,11 +960,11 @@
 
     function create5641BS() {
       const group = new THREE.Group();
-      const centerX = (colX(15) + colX(20)) / 2;
+      const centerX = (colX(25) + colX(25)) / 2;
 
-      // 12 chân kim loại cắm vào D15..D20 và G15..G20
+      // 12 chân kim loại cắm vào D25..D25 và G25..G25
       const metalMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.88, roughness: 0.2 });
-      for (let c = 15; c <= 20; c++) {
+      for (let c = 20; c <= 25; c++) {
         ['D', 'G'].forEach(r => {
           const p = holePos(c, r, 0);
           const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.5, 8), metalMat);
@@ -998,9 +998,9 @@
 
       registerInteractable(body, {
         title: 'LED 7 đoạn 4 số 5641BS (Common Anode)',
-        coord: 'Cắm bắc ngang rãnh giữa: D15..D20 (trên) & G15..G20 (dưới)',
+        coord: 'Cắm bắc ngang rãnh giữa: D25..D25 (trên) & G25..G25 (dưới)',
         port: '2 số trái: Hướng A (D1, D2) | 2 số phải: Hướng B (D3, D4)',
-        desc: 'Hàng trên D15..D20: 12(D1), 11(a), 10(f), 9(D2), 8(D3), 7(b). Hàng dưới G15..G20: 1(e), 2(d), 3(DP), 4(c), 5(g), 6(D4).'
+        desc: 'Hàng trên D25..D25: 12(D1), 11(a), 10(f), 9(D2), 8(D3), 7(b). Hàng dưới G25..G25: 1(e), 2(d), 3(DP), 4(c), 5(g), 6(D4).'
       });
 
       // 4 chữ số phát sáng đỏ trên mặt trên
@@ -1163,8 +1163,8 @@
       
     // --- NHÓM 2: 2 NÚT NHẤN START/STOP & RESET (Cột 6..12) ---
     const btnDefs = [
-      { id: 'BTN_START', name: 'Nút START / STOP', col: 6, capColor: 0x22c55e, port: 'P32', labelPort: 'P3.2', wireColor: 0x22c55e },
-      { id: 'BTN_RESET', name: 'Nút RESET',        col: 10, capColor: 0xef4444, port: 'P33', labelPort: 'P3.3', wireColor: 0xef4444 }
+      { id: 'BTN_START', name: 'Nút START / STOP', col: 3, capColor: 0x22c55e, port: 'P32', labelPort: 'P3.2', wireColor: 0x22c55e },
+      { id: 'BTN_RESET', name: 'Nút RESET',        col: 7, capColor: 0xef4444, port: 'P33', labelPort: 'P3.3', wireColor: 0xef4444 }
     ];
     btnDefs.forEach(b => {
       const btnObj = createPushButton(b.col, b.capColor, {
@@ -1244,11 +1244,11 @@
       const disp5641 = create5641BS();
       addStep({
         group: disp5641, groupTag: '4. LED 7 đoạn 5641BS',
-        title: 'Cắm LED 7 đoạn 4 số 5641BS (Cột 15..20)',
-        coordText: 'Hàng trên: D15..D20 | Hàng dưới: G15..G20 (Bắc ngang rãnh giữa)',
+        title: 'Cắm LED 7 đoạn 4 số 5641BS (Cột 20..25)',
+        coordText: 'Hàng trên: D25..D25 | Hàng dưới: G25..G25 (Bắc ngang rãnh giữa)',
         desc: 'Cắm module 5641BS bắc ngang rãnh giữa ở mép phải Breadboard. Dấu chấm thập phân hướng xuống dưới (hàng G).',
-        tip: 'Chân 1(e) ở G15, Chân 6(D4) ở G20, Chân 7(b) ở D20, Chân 12(D1) ở D15.',
-        p1: holePos(55, 'D', 0.2), p2: holePos(60, 'G', 0.2), label1: 'D15 (Chân 12)', label2: 'G20 (Chân 6)'
+        tip: 'Chân 1(e) ở G25, Chân 6(D4) ở G25, Chân 7(b) ở D25, Chân 12(D1) ở D25.',
+        p1: holePos(55, 'D', 0.2), p2: holePos(60, 'G', 0.2), label1: 'D25 (Chân 12)', label2: 'G25 (Chân 6)'
       });
 
       // 7 Trở 330Ω cho 7 đoạn a..g
