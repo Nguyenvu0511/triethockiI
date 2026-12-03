@@ -958,9 +958,13 @@
       return group;
     }
 
+    const EXT_5641_OFFSET = new THREE.Vector3(0, -0.9, 14.5);
+    const ext5641PinPos = (col, row) => holePos(col, row, 0.35).add(EXT_5641_OFFSET);
     function create5641BS() {
       const group = new THREE.Group();
       const centerX = (colX(15) + colX(20)) / 2;
+      const extOffset = new THREE.Vector3(0, -0.9, 14.5);
+      group.position.copy(extOffset);
 
       // 12 chân kim loại cắm vào D15..D20 và G15..G20
       const metalMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.88, roughness: 0.2 });
@@ -1244,8 +1248,8 @@
       const disp5641 = create5641BS();
       addStep({
         group: disp5641, groupTag: '4. LED 7 đoạn 5641BS',
-        title: 'Cắm LED 7 đoạn 4 số 5641BS (Cột 15..20)',
-        coordText: 'Hàng trên: D15..D20 | Hàng dưới: G15..G20 (Bắc ngang rãnh giữa)',
+        title: 'Đặt LED 7 đoạn 4 số 5641BS ở ngoài Breadboard',
+        coordText: 'Đặt rời ngoài bàn (phía trước Breadboard), nối bằng dây cắm',
         desc: 'Cắm module 5641BS bắc ngang rãnh giữa ở mép phải Breadboard. Dấu chấm thập phân hướng xuống dưới (hàng G).',
         tip: 'Chân 1(e) ở G15, Chân 6(D4) ở G20, Chân 7(b) ở D20, Chân 12(D1) ở D15.',
         p1: holePos(55, 'D', 0.2), p2: holePos(60, 'G', 0.2), label1: 'D15 (Chân 12)', label2: 'G20 (Chân 6)'
@@ -1258,6 +1262,16 @@
           coord: `Cột ${s.col}: ${s.rowResStart}${s.col} ➔ ${s.rowResEnd}${s.col}`,
           port: `Nối về chân ${s.port} trên KIT AT89S51`,
           desc: `Hạn dòng bảo vệ thanh LED '${s.seg}' của 5641BS (${s.pinInfo}).`
+        });
+        const wExtSeg = createWire(holePos(s.col, s.rowResStart, 0.1), ext5641PinPos(s.col, s.rowResStart === 'C' ? 'D' : 'G'), s.color, 4.2, 0.11);
+        scene.add(wExtSeg);
+        addStep({
+          group: wExtSeg, groupTag: '4. LED 7 đoạn 5641BS',
+          title: `Nối dây thanh '${s.seg}' ra 5641BS ngoài`,
+          coordText: `BB: ${s.rowResStart}${s.col} ➔ 5641BS (${s.pinInfo})`,
+          desc: `Nối dây từ đầu điện trở 330Ω trên Breadboard ra chân thanh '${s.seg}' của LED 5641BS đặt ngoài.`,
+          p1: holePos(s.col, s.rowResStart, 0.2), p2: ext5641PinPos(s.col, s.rowResStart === 'C' ? 'D' : 'G'),
+          label1: `${s.rowResStart}${s.col}`, label2: `5641BS (${s.seg})`
         });
         addStep({
           group: res, groupTag: '4. LED 7 đoạn 5641BS',
@@ -1272,13 +1286,13 @@
       // 4 Dây kích Common Anode D1..D4 từ chân C của Q1..Q4 sang 5641BS
       TRANSISTORS.slice(0, 4).forEach((tr, i) => {
         const t = tr.target5641;
-        const wD = createWire(holePos(tr.colC, 'H', 0.1), holePos(t.col, t.row, 0.1), 0xf59e0b, 3.2 + i * 0.4, 0.11);
+        const wD = createWire(holePos(tr.colC, 'H', 0.1), ext5641PinPos(t.col, t.row), 0xf59e0b, 4.5 + i * 0.4, 0.11);
         addStep({
           group: wD, groupTag: '4. LED 7 đoạn 5641BS',
-          title: `Nối chân C của ${tr.id} sang ${t.name} (5641BS)`,
+          title: `Nối chân C của ${tr.id} ra ${t.name} (5641BS ngoài)`,
           coordText: `BB: H${tr.colC} (Chân C ${tr.id}) ➔ BB: ${t.row}${t.col} (${t.name})`,
           desc: `Cấp dòng quét Common Anode từ cực Collector (C) của ${tr.id} vào chân chọn chữ số ${t.name} trên 5641BS.`,
-          p1: holePos(tr.colC, 'H', 0.2), p2: holePos(t.col, t.row, 0.2), label1: `H${tr.colC} (C)`, label2: `${t.row}${t.col} (${t.name})`
+          p1: holePos(tr.colC, 'H', 0.2), p2: ext5641PinPos(t.col, t.row), label1: `H${tr.colC} (C)`, label2: `${t.row}${t.col} (${t.name})`
         });
       });
 
