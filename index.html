@@ -142,9 +142,9 @@
       <!-- Group Filter Tabs -->
       <div class="px-3 pt-2 pb-1 flex flex-wrap gap-1 border-b border-slate-800">
         <button onclick="jumpToStep(1)" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-sky-700 text-slate-200 transition">1. Nguồn</button>
-        <button onclick="jumpToStep(7)" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-sky-700 text-slate-200 transition">3. 6 BC557</button>
-        <button onclick="jumpToStep(25)" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-sky-700 text-slate-200 transition">4. 5641BS</button>
-        <button onclick="jumpToStep(37)" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-sky-700 text-slate-200 transition">5. Dây KIT</button>
+        <button onclick="jumpToStep(13)" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-sky-700 text-slate-200 transition">3. 6 BC557</button>
+        <button onclick="jumpToStep(31)" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-sky-700 text-slate-200 transition">4. 5641BS</button>
+        <button onclick="jumpToStep(43)" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-sky-700 text-slate-200 transition">5. Dây KIT</button>
       </div>
 
       <!-- Progress Bar -->
@@ -927,6 +927,37 @@
       6: [1,0,1,1,1,1,1], 7: [1,1,1,0,0,0,0], 8: [1,1,1,1,1,1,1], 9: [1,1,1,1,0,1,1]
     };
 
+    
+    // NÚT NHẤN TRÒN 2 CHÂN (ĐÚNG MẪU THỰC TẾ)
+    function createPushButton(colStart, capColor, meta) {
+      const group = new THREE.Group();
+      const p1 = holePos(colStart, 'E', 0);
+      const p2 = holePos(colStart + 2, 'E', 0);
+      const cx = (p1.x + p2.x) / 2;
+      const cz = p1.z;
+      const metalMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.25 });
+      [p1, p2].forEach(p => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 1.25, 8), metalMat);
+        leg.position.set(p.x, 0.55, p.z);
+        group.add(leg);
+      });
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.72, 0.72, 0.65, 24),
+        new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.5 })
+      );
+      body.position.set(cx, 1.18, cz);
+      group.add(body);
+      const cap = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.42, 0.42, 0.42, 20),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 })
+      );
+      cap.position.set(cx, 1.68, cz);
+      group.add(cap);
+      group.userData.info = meta;
+      scene.add(group);
+      return group;
+    }
+
     function create5641BS() {
       const group = new THREE.Group();
       const centerX = (colX(15) + colX(20)) / 2;
@@ -1129,7 +1160,48 @@
         });
       });
 
-      // --- NHÓM 3: 6 TRANSISTOR PNP BC557 + 6 TRỞ 1KΩ + 6 DÂY CHÂN E (18 bước) ---
+      
+    // --- NHÓM 2: 2 NÚT NHẤN START/STOP & RESET (Cột 6..12) ---
+    const btnDefs = [
+      { id: 'BTN_START', name: 'Nút START / STOP', col: 6, capColor: 0x22c55e, port: 'P32', labelPort: 'P3.2', wireColor: 0x22c55e },
+      { id: 'BTN_RESET', name: 'Nút RESET',        col: 10, capColor: 0xef4444, port: 'P33', labelPort: 'P3.3', wireColor: 0xef4444 }
+    ];
+    btnDefs.forEach(b => {
+      const btnObj = createPushButton(b.col, b.capColor, {
+        title: b.name,
+        coord: `Cắm bắc ngang rãnh giữa: Cột ${b.col}..${b.col+2} (Hàng D & G)`,
+        port: `1 chân nối GND (TOP-) | 1 chân nối ${b.labelPort}`,
+        desc: `Nút nhấn 4 chân điều khiển ${b.name} cho AT89S51.`
+      });
+      stepsList.push({
+        group: btnObj, groupTag: '2. Nút START & RESET',
+        title: `Cắm ${b.name} (Cột ${b.col}..${b.col+2})`,
+        coordText: `BB: E${b.col} & E${b.col+2}`,
+        desc: `Cắm ${b.name} bắc ngang rãnh giữa Breadboard tại cột ${b.col} và ${b.col+2}.`,
+        p1: holePos(b.col, 'D', 0.4), p2: holePos(b.col+2, 'G', 0.4), label1: b.name, label2: `Cột ${b.col}..${b.col+2}`
+      });
+
+      const wGnd = createWire(holePos(b.col, 'A', 0.1), holePos(b.col, 'TOP-', 0.1), 0x1e293b, 1.4, 0.1); scene.add(wGnd);
+      stepsList.push({
+        group: wGnd, groupTag: '2. Nút START & RESET',
+        title: `Nối GND cho ${b.name}`,
+        coordText: `BB: A${b.col} ➔ BB: TOP- Cột ${b.col} (Mass)`,
+        desc: `Nối 1 chân của ${b.name} lên ray Mass (TOP-) để khi nhấn sẽ kéo chân vi điều khiển xuống 0V.`,
+        p1: holePos(b.col, 'A', 0.2), p2: holePos(b.col, 'TOP-', 0.2), label1: `A${b.col}`, label2: `TOP-${b.col} (GND)`
+      });
+
+      const wSig = createWire(kitPinWorldPos[b.port], holePos(b.col+2, 'A', 0.1), b.wireColor, 4.2, 0.11); scene.add(wSig);
+      stepsList.push({
+        group: wSig, groupTag: '2. Nút START & RESET',
+        title: `Nối ${b.name} về ${b.labelPort}`,
+        coordText: `KIT: ${b.labelPort} ➔ BB: A${b.col+2}`,
+        desc: `Nối chân còn lại của ${b.name} (hàng J cột ${b.col+2}) về chân ${b.labelPort} trên KIT AT89S51.`,
+        p1: kitPinWorldPos[b.port], p2: holePos(b.col+2, 'J', 0.2), label1: `KIT: ${b.labelPort}`, label2: `J${b.col+2}`
+      });
+      checklistItems.push({ group: 'Nút nhấn', kit: b.labelPort, bb: `A${b.col+2}`, note: `${b.name} (chân kia nối TOP-)` });
+    });
+
+    // --- NHÓM 3: 6 TRANSISTOR PNP BC557 + 6 TRỞ 1KΩ + 6 DÂY CHÂN E (18 bước) ---
       TRANSISTORS.forEach((tr) => {
         // 1. Cắm Transistor BC557 hình chữ D
         const tMesh = createBC557_TO92(tr);
